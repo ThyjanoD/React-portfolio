@@ -1,4 +1,6 @@
 export function parseShortcodes(text: string) {
+    if (!text) return text;
+
     const parts = text.split(/(\[e\].*?\[\/e\])/g);
 
     return parts.map((part, index) => {

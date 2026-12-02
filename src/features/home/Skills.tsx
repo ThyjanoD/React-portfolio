@@ -1,4 +1,5 @@
 import { SkillsCard } from "../../components/ui/SkillsCard";
+import { absoluteUrl } from "../../services/api/client";
 
 interface SkillsProps {
     skills: {
@@ -20,7 +21,9 @@ interface SkillsProps {
 
 
 export default function Skills({ skills }: SkillsProps) {
-    console.log(skills.skill);
+    const skillsList = Array.isArray(skills.skill) ? skills.skill : [];
+    const cvUrl = absoluteUrl(skills.skills_cv_download?.url);
+
     return (
         <section className="pb-16 md:pt-24 lg:pb-24">
             <div className="container">
@@ -32,7 +35,7 @@ export default function Skills({ skills }: SkillsProps) {
                 </div>
                 <div className="flex flex-col gap-y-6 pb-6">
 
-                {skills.skill.map((skiller, index) => (
+                {skillsList.map((skiller, index) => (
                     <SkillsCard
                     key={index}
                     count={index + 1}
@@ -44,7 +47,9 @@ export default function Skills({ skills }: SkillsProps) {
                 </div>
                 <div className="flex justify-between">
                     <div className="text-primary-500 text-xl md:text-4xl">{ skills.skills_outro }</div>
-                    <a href={skills.skills_cv_download.url} target={skills.skills_cv_download.target || undefined} className="text-primary-500 text-xl duration-500 hover:cursor-pointer hover:underline md:text-4xl" >{skills.skills_cv_download.title} </a>
+                    {cvUrl ? (
+                        <a href={cvUrl} target={skills.skills_cv_download?.target || undefined} className="text-primary-500 text-xl duration-500 hover:cursor-pointer hover:underline md:text-4xl" >{skills.skills_cv_download?.title || "Download CV"} </a>
+                    ) : null}
                 </div>
             </div>
         </section>

@@ -53,6 +53,12 @@ export interface SiteOptions {
         url: string;
         target: string;
     },
+
+    download_cv: {
+        title: string;
+        url: string;
+        target: string;
+    },
 }
 
 export async function getSiteOptions(): Promise<SiteOptions> {

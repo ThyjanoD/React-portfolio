@@ -11,6 +11,8 @@ interface MotivationProps {
 import { MotivationCard } from "../../components/ui/MotivationCard"
 
 export default function Motivation({motivation}: MotivationProps) {
+    const items = Array.isArray(motivation.motivations) ? motivation.motivations : [];
+
     return (
         <section className="pb-16 lg:pb-24">
             <div className="container">
@@ -19,7 +21,7 @@ export default function Motivation({motivation}: MotivationProps) {
             </h2>
 
             <div className="flex gap-8 max-md:flex-col">
-                {motivation.motivations.map((item, index) => (
+                {items.map((item, index) => (
                     <MotivationCard key={index} count={index + 1} title={item.motivation_title} content={item.motivation_content} />
                 ))}
             </div>

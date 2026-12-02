@@ -23,7 +23,7 @@ export default function About({ about, image }: AboutProps) {
                 </div>
 
                 <div className="flex justify-end max-md:hidden md:col-span-3">
-                    <Link to="/About">
+                    <Link to="/about">
                     <img src={image} alt={about.title} />
                     </Link>
                 </div>

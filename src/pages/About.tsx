@@ -13,31 +13,44 @@ import { getMedia } from "../services/api/media";
 export default function About() {
     const [page, setPage] = useState<AboutPage | null>(null);
     const [heroImage, setHeroImage] = useState<string | null>(null);
+    const [failed, setFailed] = useState(false);
 
     useEffect(() => {
+        let active = true;
+
         async function fetchData() {
-            const about = await getAboutPage();
+            try {
+                const about = await getAboutPage();
 
-            setPage(about);
+                if (!active) return;
 
-            if (about.acf.about_hero.about_hero_image) {
-                const image = await getMedia(
-                    about.acf.about_hero.about_hero_image
-                );
+                setPage(about);
 
-                setHeroImage(image.source_url);
+                const image = await getMedia(about.acf?.about_hero?.about_hero_image);
+
+                if (active && image?.source_url) {
+                    setHeroImage(image.source_url);
+                }
+            } catch {
+                if (active) setFailed(true);
             }
         }
 
         fetchData();
+
+        return () => {
+            active = false;
+        };
     }, []);
+
+    if (failed) {
+        return <p>This page could not be loaded.</p>;
+    }
 
     if (!page) {
         return <p>Loading...</p>;
     }
 
-    console.log(page.acf.about_motivation);
-    console.log(page.acf.about_experience);
     return (
         <main>
             <Hero hero={page.acf.about_hero} image={heroImage ?? ""} />

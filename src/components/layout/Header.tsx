@@ -8,11 +8,18 @@ import type { SiteOptions } from "../../services/api/options";
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
     const [options, setOptions] = useState<SiteOptions | null>(null);
+    const [statusReady, setStatusReady] = useState(false);
 
     useEffect(() => {
         async function fetchOptions() {
-            const data = await getSiteOptions();
-            setOptions(data);
+            try {
+                const data = await getSiteOptions();
+                setOptions(data);
+            } catch {
+                setOptions(null);
+            } finally {
+                setStatusReady(true);
+            }
         }
 
         fetchOptions();
@@ -42,7 +49,7 @@ export default function Header() {
                             <circle cx="4.5" cy="4.5" r="4.5" fill="currentColor" />
                         </svg>
 
-                        {options?.job_status.label ?? "Loading..."}
+                        {statusReady ? (options?.job_status.label ?? "Unavailable") : "Loading..."}
                     </div>
 
                     <MenuButton isOpen={isOpen} setIsOpen={setIsOpen} />

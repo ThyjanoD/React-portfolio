@@ -11,16 +11,16 @@ export default function Work({ jobs }: WorkProps) {
             <div className="container">
                 <h2 className="pb-6">WORK</h2>
                 <div className="flex flex-col gap-y-8">
-                    {jobs.map((job, index) => (
+                    {(jobs ?? []).map((job, index) => (
                         <WorkCard
                             key={index}
                             title={job.company_name}
                             content={job.company_content}
                             client={job.company_name}
-                            task={job.tasks.map(task => task.label).join(", ")}
+                            task={(job.tasks ?? []).map(task => task.label).join(", ")}
                             date={job.date}
-                            preview={job.preview}
-                            image={job.image.url}
+                            preview={job.preview ?? { title: "", url: "", target: "" }}
+                            image={job.image?.url ?? ""}
                             reverse={index % 2 !== 0}
                         />
                     ))}

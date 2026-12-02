@@ -22,7 +22,7 @@ export default function About({ about, image}: AboutProps) {
                         </div>
                     </div>
                     <div className="flex justify-end max-md:hidden md:col-span-3">
-                        <Link to="/About">
+                        <Link to="/about">
                             <img className="hover:scale-105 duration-300" src={image} alt={about.work_about_title} />
                         </Link>
                     </div>

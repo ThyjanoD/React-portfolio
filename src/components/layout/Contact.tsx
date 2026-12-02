@@ -6,16 +6,16 @@ export default function Contact() {
 
     useEffect(() => {
         async function fetchData() {
-            const siteOptions = await getSiteOptions();
-            setOptions(siteOptions);
+            try {
+                const siteOptions = await getSiteOptions();
+                setOptions(siteOptions);
+            } catch {
+                setOptions(null);
+            }
         }
     
         fetchData();
     }, []);
-
-    if (!options) {
-        return <footer>Loading...</footer>;
-    }
 
     return (
         <section>
@@ -23,11 +23,11 @@ export default function Contact() {
                 <div className="text-center">
                     <span className="text-primary-500 block pb-6 text-center text-4xl max-md:px-1 md:text-[64px] italic font-extrathin">Looking for a front-end developer?</span>
                     <div className="flex items-center justify-center gap-4 md:flex text-center">
-                        <a href={options.email.url} target={options.email.target || "_self"} rel={options.email.target === "_blank" ? "noopener noreferrer" : undefined} className="text-primary underline hover:translate-x-1 duration-300">
-                                    {options.email.title}
+                        <a href={options?.email.url || undefined} target={options?.email.target || "_self"} rel={options?.email.target === "_blank" ? "noopener noreferrer" : undefined} className="text-primary underline hover:translate-x-1 duration-300">
+                                    {options?.email.title}
                         </a>/
-                        <a href={options.phone_number.url} target={options.phone_number.target || "_self"} rel={options.phone_number.target === "_blank" ? "noopener noreferrer" : undefined} className="text-primary underline hover:-translate-x-1 duration-300">
-                                    {options.phone_number.title}
+                        <a href={options?.phone_number.url || undefined} target={options?.phone_number.target || "_self"} rel={options?.phone_number.target === "_blank" ? "noopener noreferrer" : undefined} className="text-primary underline hover:-translate-x-1 duration-300">
+                                    {options?.phone_number.title}
                         </a>
                     </div>
                 </div>

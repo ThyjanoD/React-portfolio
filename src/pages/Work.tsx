@@ -16,28 +16,43 @@ export default function Work() {
     const [page, setPage] = useState<WorkPage | null>(null);
     const [options, setOptions] = useState<SiteOptions | null>(null);
     const [aboutImage, setAboutImage] = useState<string | null>(null);
+    const [failed, setFailed] = useState(false);
 
     useEffect(() => {
+        let active = true;
+
         async function fetchData() {
-            const [work, siteOptions] = await Promise.all([
-                getWorkPage(),
-                getSiteOptions(),
-            ]);
+            try {
+                const [work, siteOptions] = await Promise.all([
+                    getWorkPage(),
+                    getSiteOptions(),
+                ]);
 
-            setPage(work);
-            setOptions(siteOptions);
+                if (!active) return;
 
-            if (work.acf.work_about.work_about_image) {
-                const image = await getMedia(
-                    work.acf.work_about.work_about_image
-                );
+                setPage(work);
+                setOptions(siteOptions);
 
-                setAboutImage(image.source_url);
+                const image = await getMedia(work.acf?.work_about?.work_about_image);
+
+                if (active && image?.source_url) {
+                    setAboutImage(image.source_url);
+                }
+            } catch {
+                if (active) setFailed(true);
             }
         }
 
         fetchData();
+
+        return () => {
+            active = false;
+        };
     }, []);
+
+    if (failed) {
+        return <p>This page could not be loaded.</p>;
+    }
 
     if (!page || !options) {
         return <p>Loading...</p>;

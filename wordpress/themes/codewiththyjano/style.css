@@ -1,0 +1,10 @@
+/*
+Theme Name: Code with Thyjano
+Theme URI: https://codewiththyjano.nl
+Author: Thyjano Dania
+Description: Headless CMS theme for the portfolio React app. Page sections are ACF blocks, registered from wordpress/themes/codewiththyjano/blocks. Add a block with npm run make:block.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.1
+Text Domain: codewiththyjano
+*/
