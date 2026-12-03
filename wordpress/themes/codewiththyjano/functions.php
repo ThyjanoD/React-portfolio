@@ -20,3 +20,4 @@ require CWT_THEME_DIR . '/inc/cors.php';
 require CWT_THEME_DIR . '/inc/blocks.php';
 require CWT_THEME_DIR . '/inc/options.php';
 require CWT_THEME_DIR . '/inc/rest.php';
+require CWT_THEME_DIR . '/inc/contact.php';

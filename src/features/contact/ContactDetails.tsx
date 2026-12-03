@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getSiteOptions, type SiteOptions } from "../../services/api/options";
+import ContactForm from "./ContactForm";
 
 export default function ContactDetails() {
     const [options, setOptions] = useState<SiteOptions | null>(null);
@@ -18,18 +19,18 @@ export default function ContactDetails() {
     }, []);
 
     return (
-        <section className="pb-6">
-            <div className="container">
+        <section className="mx-4 pb-10 lg:mx-10">
+            <div>
                 <div className="flex flex-col md:grid md:grid-cols-12">
                     <div className="md:col-span-7">
-                        Lorem Ipsum
+                        <ContactForm />
                     </div>
-                    <div className="md:col-span-4 md:col-start-9">
+                    <div className="mt-16 md:col-span-4 md:col-start-9 md:mt-0">
                         <div>
                             <div className="pb-6">
                                 <span className="text-primary-500/40 block pb-6 text-sm italic">CONTACT DETAILS</span>
                                 <div className="flex flex-col gap-6 text-2xl tracking-[-5%]">
-                                <a href={options?.email.url || undefined} target={options?.email.target || "_self"} rel={options?.email.target === "_blank" ? "noopener noreferrer" : undefined} className="cursor-pointer duration-300 hover:underline">
+                                <a href={options?.email.url || undefined} target={options?.email.target || "_self"} rel={options?.email.target === "_blank" ? "noopener noreferrer" : undefined} className="cursor-pointer italic duration-300 hover:underline">
                                     {options?.email.title}
                                 </a>
                                 <a href={options?.phone_number.url || undefined} target={options?.phone_number.target || "_self"} rel={options?.phone_number.target === "_blank" ? "noopener noreferrer" : undefined} className="cursor-pointer duration-300 hover:underline">
@@ -70,7 +71,7 @@ export default function ContactDetails() {
                                 </a>
                             </div>
                             <div className="relative">
-                                <img src="img/image-4.webp" alt="Groningen" className="relative w-full rounded-xl" />
+                                <img src="/img/image-4.webp" alt="Groningen" className="relative w-full rounded-xl" />
                                 <div className="absolute bottom-0 left-0 h-full w-full bg-black/40"></div>
                             </div>
                         </div>
