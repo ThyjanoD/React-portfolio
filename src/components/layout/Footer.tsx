@@ -19,7 +19,7 @@ export default function Footer() {
 
     return (
         <footer className="text-primary-500 mx-10 my-4 flex justify-between">
-            <div className="">© 2026 Thyjano Dania | Design and development in collaboration with <a href="#Grunly" className="cursor-pointer text-[#52EEB8] duration-300 hover:scale-105">Grunly</a></div>
+            <div className="">© 2026 Thyjano Dania | Design and development done by me!</div>
             <div className="flex gap-4">
             <a href={options?.linkedin.url || undefined} target={options?.linkedin.target || "_self"} rel={options?.linkedin.target === "_blank" ? "noopener noreferrer" : undefined} className="cursor-pointer duration-300 hover:scale-110">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
